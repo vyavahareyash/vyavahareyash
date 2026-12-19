@@ -58,6 +58,13 @@ PROJECTS = [
         "desc": "Menu bar app for meeting times. Each city is a strip coloured like its sky.",
         "pill": "brew install vyavahareyash/tap/timezone",
     },
+    {
+        "slug": "nischay",
+        "name": "Nischay",
+        "tag": "Web + Chrome",
+        "desc": "Voice coach for coding interviews. Explain in Hinglish, get pseudocode and interview English.",
+        "pill": "nischay-sage.vercel.app →",
+    },
 ]
 
 FOCUS = [("Production RAG", "for risk & compliance"), ("Agent systems", "memory & context layers"),
@@ -444,8 +451,37 @@ def art_timezone():
     return "".join(out) + f'<g class="slide">{"".join(beads)}</g>'
 
 
-ART = {"total-recall": art_total_recall, "outloud": art_outloud,
-       "cashflow": art_cashflow, "openrouter-tracker": art_openrouter_tracker, "timezone": art_timezone}
+def art_nischay():
+    """Spoken Hinglish on the left (mic, waveform, speech bubble) lands as pseudocode comments in the editor."""
+    out = [  # speech bubble with the spoken approach, tail pointing at the mic
+        f'<rect x="26" y="26" width="150" height="44" rx="12" fill="{CARD}" stroke="#33333D" stroke-width="1.5"/>'
+        f'<path d="M52 69L48 82L64 69Z" fill="{CARD}" stroke="#33333D" stroke-width="1.5" stroke-linejoin="round"/>'
+        f'<rect x="50" y="68" width="16" height="2" fill="{CARD}"/>'
+        + text(38, 44, "pehle hashmap mein", 11, TEXT, MONO)
+        + text(38, 60, "store karo, phir...", 11, MUTED, MONO)
+        # mic button, same as Cashflow's
+        + f'<circle cx="58" cy="112" r="18" fill="none" stroke="{LIME}" stroke-width="2" class="ring"/>'
+        f'<circle cx="58" cy="112" r="18" fill="{LIME}"/>'
+        f'<rect x="53" y="101" width="10" height="15" rx="5" fill="{INK}"/>'
+        f'<path d="M49 111a9 9 0 0 0 18 0" fill="none" stroke="{INK}" stroke-width="2"/>'
+        f'<line x1="58" y1="120" x2="58" y2="124" stroke="{INK}" stroke-width="2"/>']
+    for i, h in enumerate([10, 20, 28, 14, 24, 12, 18]):  # voice waveform
+        out.append(f'<rect x="{90 + i * 8}" y="{112 - h / 2}" width="4" height="{h}" rx="2" fill="{LIME}" '
+                   f'class="bar" style="animation-delay:{i * 0.12:.2f}s"/>')
+    out.append(f'<path d="M154 112H182" stroke="{EDGE}" stroke-width="2" class="flow"/>'
+               f'<path d="M180 106L188 112L180 118" fill="none" stroke="{EDGE}" stroke-width="2" stroke-linejoin="round"/>')
+    # code editor with the approach as pseudocode comments
+    out.append(f'<rect x="198" y="26" width="184" height="118" rx="10" fill="{SHAPE}" stroke="{EDGE}" stroke-width="2"/>'
+               f'<line x1="198" y1="44" x2="382" y2="44" stroke="{EDGE}" stroke-width="1.5"/>'
+               + "".join(f'<circle cx="{cx}" cy="35" r="2.5" fill="{DIM}"/>' for cx in (210, 219, 228)))
+    for i, line in enumerate(["// for each num:", "// need = target-num", "// if need in seen:",
+                              "// return pair", "// seen[num] = i"]):
+        out.append(text(208, 62 + i * 16, line, 10.5, LIME, MONO))
+    return "".join(out)
+
+
+ART = {"total-recall": art_total_recall, "outloud": art_outloud, "cashflow": art_cashflow,
+       "openrouter-tracker": art_openrouter_tracker, "timezone": art_timezone, "nischay": art_nischay}
 
 
 def project(p):
